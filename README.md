@@ -26,8 +26,6 @@ In this project i made a C program which calculates GST for items in diffrent ta
 - SLABS is the number of tax slabs (4).
 
 ### 4. Structure
-
-
 struct TaxedItem {
     char name[35];
     float basePrice;
@@ -43,8 +41,6 @@ struct TaxedItem {
 - taxAmount and grossTotal are calclated by the program.
 
 ### 5. Allowed Tax Slabs
-
-
 const float slabs[SLABS] = {0, 5, 12, 18};
 
 
@@ -52,8 +48,6 @@ const float slabs[SLABS] = {0, 5, 12, 18};
 - const means we cant change these values.
 
 ### 6. Reading a Line
-
-
 /* Reads one full line; exits if input ends */
 void readLine(const char *prompt, char *buf, int size) {
     printf("%s", prompt);
@@ -75,8 +69,6 @@ void readLine(const char *prompt, char *buf, int size) {
 - The newline at the end is replaced with '\0'.
 
 ### 7. Reading a Valid Number
-
-
 /* Repeats until a number between min and max is entered */
 float readNumber(const char *prompt, float min, float max) {
     char buf[50], extra;
@@ -95,8 +87,6 @@ float readNumber(const char *prompt, float min, float max) {
 - The number must be between min and max, so negative values are rejected.
 
 ### 8. Reading the Quantity
-
-
 int readQty(const char *prompt) {
     while (1) {
         float v = readNumber(prompt, 0, 100000);
@@ -110,8 +100,6 @@ int readQty(const char *prompt) {
 - v == (int)v checks that it is a whole number.
 
 ### 9. Finding the Slab
-
-
 int findSlab(float rate) {
     for (int i = 0; i < SLABS; i++)
         if (slabs[i] == rate)
@@ -123,8 +111,6 @@ int findSlab(float rate) {
 - Returns the slab's position (0 to 3), or -1 if it is not found.
 
 ### 10. Reading the Tax Rate
-
-
 float readRate(void) {
     while (1) {
         float r = readNumber("Tax rate (0, 5, 12, 18): ", 0, 18);
@@ -138,8 +124,6 @@ float readRate(void) {
 - Keeps asking until the rate is one of the four slabs.
 
 ### 11. Main Function and Variables
-
-
 int main(void) {
     struct TaxedItem items[MAX_ITEMS];
     float taxable[SLABS] = {0}, tax[SLABS] = {0};
